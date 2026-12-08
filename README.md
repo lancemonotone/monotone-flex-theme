@@ -5,6 +5,14 @@
 
 Monotone is a classic WordPress theme that uses Bootstrap 5 and ACF Flexible Content. The front-end, admin, and editor assets are built with Vite and SCSS.
 
+## Why I built the Flex Page builder
+
+Gutenberg blocks were a great idea, but early block editing was brutal. Gutenberg expected us to speak React when we all spoke PHP, and the developer documentation was confusing and inconsistent. I built Flex Page to give editors a modular way to build pages with familiar WordPress tools. Each module had its own ACF fields, PHP template, assets, and a thumbnail preview in the layout picker.
+
+The Block API improved, and I now prefer ACF Blocks. That idea lives on in [RM Blocks](https://github.com/lancemonotone/rm-blocks), the standalone ACF Blocks plugin I use on my portfolio site, [rusmiller.com](https://rusmiller.com/). It registers blocks and their fields, handles assets, and gives each block its own editor template. The blocks can be reused across block-enabled themes.
+
+That said, take a trip back in time with me.
+
 ## Requirements
 
 - WordPress 6.1 or later and PHP 8.0 or later, as declared in [style.css](style.css).
@@ -28,12 +36,12 @@ npm ci
 npm run build-all
 ```
 
-| Command | Output |
-| --- | --- |
-| `npm run build-all` | One-time front-end, admin, and editor builds |
-| `npm run build` | Front-end build in watch mode under `assets/build/` |
-| `npm run admin` | ACF editor enhancements under `assets/build-admin/` |
-| `npm run editor` | Editor CSS under `assets/build-editor/` |
+| Command             | Output                                              |
+| ------------------- | --------------------------------------------------- |
+| `npm run build-all` | One-time front-end, admin, and editor builds        |
+| `npm run build`     | Front-end build in watch mode under `assets/build/` |
+| `npm run admin`     | ACF editor enhancements under `assets/build-admin/` |
+| `npm run editor`    | Editor CSS under `assets/build-editor/`             |
 
 PHP loads the front-end and admin bundles directly from the build directories. Each available bundle is enqueued independently.
 
