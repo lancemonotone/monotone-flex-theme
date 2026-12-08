@@ -13,6 +13,10 @@ The Block API improved, and I now prefer ACF Blocks. That idea lives on in [RM B
 
 That said, take a trip back in time with me.
 
+![ACF Flexible Content layout picker showing the four Flex modules and a preview thumbnail for Full Width Section](docs/images/flex-module-picker.webp)
+
+![Flex Page editor showing four module rows with the Spacer module expanded to reveal its height controls](docs/images/flex-page-editor.webp)
+
 ## Requirements
 
 - WordPress 6.1 or later and PHP 8.0 or later, as declared in [style.css](style.css).
