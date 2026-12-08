@@ -41,7 +41,7 @@ PHP loads the front-end and admin bundles directly from the build directories. E
 
 The **Flex Layouts** group in `acf-json/` defines the **Flex Modules** field (`template_flex_page`) for pages using `template-flex-page.php`. Each row stores a layout slug and its subfields. The template calls `ACF_Flex_Page::get_layout()`, which walks the rows in editor order and loads `layouts/{slug}/{slug}.php` for each one.
 
-The bundled layouts are `full_width_section` and `divider`. Each module can include a thumbnail for the ACF layout picker and its own JS and SCSS. Layout scripts are imported by `layouts/layouts.js`, which is part of the Vite front-end entry. The admin bundle supplies the layout title and picker enhancements.
+The bundled layouts are Full Width Section, Divider, Spacer, and Full Width Image. Each module can include a thumbnail for the ACF layout picker and its own JS and SCSS. Layout scripts are imported by `layouts/layouts.js`, which is part of the Vite front-end entry. The admin bundle supplies the layout title and picker enhancements.
 
 ## License
 
