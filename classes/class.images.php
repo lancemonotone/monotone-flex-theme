@@ -187,12 +187,12 @@ class Images {
 
         $picture_tag = '<picture>';
         if ( $resized_webp_url ) {
-            $picture_tag .= '<source srcset="' . $resized_webp_url . '" type="' . $resized_webp_mime . '">';
+            $picture_tag .= '<source srcset="' . esc_url( $resized_webp_url ) . '" type="' . esc_attr( $resized_webp_mime ) . '">';
         }
         if ( $resized_url ) {
-            $picture_tag .= '<source srcset="' . $resized_url . '" type="' . $resized_mime . '">';
+            $picture_tag .= '<source srcset="' . esc_url( $resized_url ) . '" type="' . esc_attr( $resized_mime ) . '">';
         }
-        $picture_tag .= '<img loading="lazy" style="'  . $style . '" class="' . $class . '" src="' . $url . '" alt="' . $alt . '" width="' . $width . '" height="' . $height . '" ' . ( $srcset ? 'srcset="' . $srcset . '"' : '' ) . '>';
+        $picture_tag .= '<img loading="lazy" style="'  . esc_attr( $style ) . '" class="' . esc_attr( $class ) . '" src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" width="' . esc_attr( $width ) . '" height="' . esc_attr( $height ) . '" ' . ( $srcset ? 'srcset="' . esc_attr( $srcset ) . '"' : '' ) . '>';
         $picture_tag .= '</picture>';
 
         return $picture_tag;

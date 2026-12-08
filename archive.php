@@ -19,7 +19,7 @@ get_header();
 ?>
     <?php if ( have_posts() ) { ?>
 
-    <h1 class="archive-title"><?= $title ?></h1>
+    <h1 class="archive-title"><?= wp_kses( $title, [ 'span' => [] ] ) ?></h1>
 
     <?php if ( $description = get_the_archive_description() ) { ?>
         <div><?= wp_kses_post( wpautop( $description ) ) ?></div>

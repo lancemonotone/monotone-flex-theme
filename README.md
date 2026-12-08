@@ -1,87 +1,48 @@
 <div align="center">
 <h1>Monotone Flex Theme</h1>
-  <img src="logo.jpg" width="400" />
+  <img src="logo.jpg" width="400" alt="Monotone Flex Theme">
 </div>
 
-> Theme-only extract of the WordPress theme formerly shipped inside the `troyweb_wp` full-site assessment repo. Folder name on disk can be anything; Theme Name in `style.css` is **Monotone Flex Theme**.
+Monotone is a classic WordPress theme that uses Bootstrap 5 and ACF Flexible Content. The front-end, admin, and editor assets are built with Vite and SCSS.
 
-Monotone is a flexible, modular WordPress theme that leverages the power of Advanced Custom Fields (ACF) for layout configuration. It uses a modern Vite asset build process for SCSS, Bootstrap and JavaScript, and all fonts are served directly from the theme, ensuring a consistent and fast user experience.
+## Requirements
 
-## Features
+- WordPress 6.1 or later and PHP 8.0 or later, as declared in [style.css](style.css).
+- Advanced Custom Fields Pro for the Flexible Content field, templates, and theme options.
+- Node.js and npm to rebuild assets. The locked build was verified with Node.js 22.16 and npm 10.9.2.
 
-- **ACF Flexible Content Fields**: Monotone uses ACF to provide a block-based layout system. Each block comes with its own configuration settings, allowing for a high degree of customization. All
-  field settings are backed up by a JSON file, making it easy to import and export configurations.
+## Installation
 
-- **Vite Build System**: Monotone uses Vite as its build system, providing fast and efficient compilation of assets. It supports both editor and admin style options, compiled from SCSS.
+1. Place the theme folder in `wp-content/themes/`. Keep the folder structure intact, including the compiled assets under `assets/build/`, `assets/build-admin/`, and `assets/build-editor/`.
+2. Install and activate ACF Pro, then activate the theme under **Appearance → Themes**. On theme switch, Monotone also attempts to activate ACF Pro and Autoptimize if they are installed at their standard plugin paths. Autoptimize is optional for rendering.
+3. In **ACF → Field Groups**, sync the bundled groups if ACF lists them as available for sync. Assign a menu to **Primary Menu** under **Appearance → Menus**.
+4. Create or edit a page, choose **Flex Page Template**, then add and order rows in **Flex Modules**.
 
-- **Fonts Served from Theme Directory**: To ensure a consistent user experience and faster load times, all fonts are served directly from the theme directory.
+## Build assets
 
-- **Custom Branding Options**: Monotone provides custom branding options in the Customizer, allowing you to easily customize the site's logo, colors, and more.
+Run these commands from the theme directory.
 
-- **Responsive Image Markup**: Monotone handles the image sizes, conversion to WEBP, and responsive image markup.
-
-- **Custom Shortcodes**: Monotone includes custom shortcodes in the MCE editor for easy content creation.
-
-- **Bootstrap Menu Walker**: Monotone uses the WP Bootstrap Navwalker to create a Bootstrap-enabled menu.
-
-## Classes
-
-The theme's functionality is organized into classes, each residing in the `classes` directory. Here are the main classes:
-
-
-- `ACF`: Handles the registration of ACF fields and blocks, as well as the import and export of field settings.
-- `ACF Flex Page`: Handles the layout configuration and the rendering of Flexible Content Layout modules.
-- `Admin Template Filter`: Filter pages by template in the admin page list.
-- `Assets`: Handles the enqueueing of scripts and styles, and the dequeueing of WP Block Library CSS.
-- `Autoactivate`: Automatically activates the theme's default plugins.
-- `Blog`: Handles the blog functionality and rewrite rules.
-- `Branding`: Adds custom branding options to the Customizer.
-- `Constants`: Defines the theme's constants.
-- `Custom Post Types`: Registers the theme's custom post types.
-- `Custom Taxonomies`: Registers the theme's custom taxonomies.
-- `Disable Gutenberg`: Disables the Gutenberg editor for specific post types and page templates.
-- `Images`: Handles the image sizes, conversion to WEBP, and responsive image markup.
-- `Navigation`: Handles the navigation menus.
-- `Replace LSEP`: Replaces the line separator character with a break.
-- `Shortcodes`: Adds custom shortcodes to the MCE editor.
-- `SVG Icons`: Adds a library of SVG icons to the theme.
-- `Theme:`: Handles the theme's setup and configuration.
-- `Widgets`: Registers the theme's widgets and sidebars.
-- `WP Bootstrap Navwalker`: Registers the WP Bootstrap Navwalker for Bootstrap-enabled menus.
-
-## Build Setup
-
-The theme uses npm for package management. To get started, navigate to the `assets` directory and install the dependencies:
-
-```bash
-npm install
-```
-
-To build the project and watch for changes, use the following command:
-
-```bash
-npm run build
-```
-
-In addition to the main build, there are two additional builds for the editor and admin styles. These are built with SCSS and are located in the `assets/scss` directory.
-
-```bash
-npm run editor
-npm run admin
-```
-
-You can build all the assets at once (with no watch) by running the following command:
-
-```bash
+```sh
+cd assets
+npm ci
 npm run build-all
 ```
 
-## Contributing
+| Command | Output |
+| --- | --- |
+| `npm run build-all` | One-time front-end, admin, and editor builds |
+| `npm run build` | Front-end build in watch mode under `assets/build/` |
+| `npm run admin` | ACF editor enhancements under `assets/build-admin/` |
+| `npm run editor` | Editor CSS under `assets/build-editor/` |
 
-Contributions are welcome!
+PHP loads the front-end and admin bundles directly from the build directories. Each available bundle is enqueued independently.
+
+## ACF Flexible Content
+
+The **Flex Layouts** group in `acf-json/` defines the **Flex Modules** field (`template_flex_page`) for pages using `template-flex-page.php`. Each row stores a layout slug and its subfields. The template calls `ACF_Flex_Page::get_layout()`, which walks the rows in editor order and loads `layouts/{slug}/{slug}.php` for each one.
+
+The bundled layouts are `full_width_section` and `divider`. Each module can include a thumbnail for the ACF layout picker and its own JS and SCSS. Layout scripts are imported by `layouts/layouts.js`, which is part of the Vite front-end entry. The admin bundle supplies the layout title and picker enhancements.
 
 ## License
 
-Monotone is licensed under the GNU General Public License v2 or later.
-
-
+Monotone Flex Theme is licensed under [GPL-2.0-or-later](LICENSE).

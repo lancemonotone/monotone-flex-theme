@@ -75,7 +75,7 @@ EOD;
     function print_nav_menu_shortcode( $atts = [], $content = null ): bool|string|null {
         $shortcode_atts = shortcode_atts( [ 'name' => '', 'class' => '' ], $atts );
         $name           = $shortcode_atts[ 'name' ];
-        $class          = $shortcode_atts[ 'class' ];
+        $class          = esc_attr( $shortcode_atts[ 'class' ] );
 
         return wp_nav_menu( [ 'menu' => $name, 'menu_class' => $class, 'echo' => false ] );
     }
@@ -103,9 +103,13 @@ EOD;
             $content = 'Button';
         }
 
-        //return
+        $url = esc_url( $atts['url'] );
+        $class = esc_attr( $atts['class'] );
+        $target = esc_attr( $atts['target'] );
+        $content = wp_kses_post( $content );
+
         return <<<EOD
-		<a href="{$atts['url']}" class="button {$atts['class']}" target="{$atts['target']}">{$content}</a>
+		<a href="{$url}" class="button {$class}" target="{$target}">{$content}</a>
 EOD;
     }
 

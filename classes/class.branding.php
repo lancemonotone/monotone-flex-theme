@@ -88,6 +88,7 @@ class Branding {
 			EOD;
 		}
 
+		$alt = esc_attr($alt);
 		echo <<< EOD
 		 <img class="img-fluid" src="{$image_url}" width="{$image_width}" height="{$image_height}" alt="{$alt}" />
 		EOD;

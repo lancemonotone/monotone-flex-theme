@@ -76,7 +76,7 @@ $hide = wp_parse_args( $args[ 'hide_fields' ] ?? [], $default_hide );
 
             <span class="post-excerpt">
             <?php if ( ! in_array( 'excerpt', $hide ) ) { ?>
-                <p><?= Articles::get_excerpt( get_the_ID(), 30 ) ?></p>
+                <p><?= wp_kses_post( Articles::get_excerpt( get_the_ID(), 30 ) ) ?></p>
             <?php } ?>
             </span>
 
@@ -90,7 +90,7 @@ $hide = wp_parse_args( $args[ 'hide_fields' ] ?? [], $default_hide );
                         }
 
                         if ( $terms = Articles::get_term_links( get_the_ID(), $taxonomy ) ) { ?>
-                            <span><?= get_taxonomy( $taxonomy )->label ?>:</span>
+                            <span><?= esc_html( get_taxonomy( $taxonomy )->label ) ?>:</span>
                             <span><?= $terms ?></span>
                         <?php }
                     }

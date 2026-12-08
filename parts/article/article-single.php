@@ -22,7 +22,7 @@
                 <?php if ( $custom_taxonomies = get_object_taxonomies( get_post_type() ) ) {
                     foreach ( $custom_taxonomies as $taxonomy ) {
                         if ( $terms = Articles::get_term_links( get_the_ID(), $taxonomy ) ) { ?>
-                            <span><?= get_taxonomy( $taxonomy )->label ?>: </span>
+                            <span><?= esc_html( get_taxonomy( $taxonomy )->label ) ?>: </span>
                             <span><?= $terms ?></span>
                         <?php }
                     }

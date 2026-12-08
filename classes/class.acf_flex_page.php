@@ -393,15 +393,20 @@ HTML;
      * @return void
      */
     public function ajax_get_layout_thumbnail(): void {
-        check_ajax_referer('layout_thumbnail', 'nonce');
+        $can_edit = current_user_can('edit_pages') || current_user_can('edit_posts');
+        if (!check_ajax_referer('layout_thumbnail', 'nonce', false) || !$can_edit) {
+            wp_die('', '', ['response' => 403]);
+        }
 
-        $slug = sanitize_text_field(wp_unslash($_POST['layout'] ?? ''));
-        if ($slug === '') {
-            echo '';
+        $slug = $_POST['layout'] ?? '';
+        if (!is_string($slug)) {
             wp_die();
         }
 
-        echo $this->get_layout_thumbnail($slug);
+        $slug = wp_unslash($slug);
+        if (preg_match('/\A[a-zA-Z0-9_-]+\z/', $slug)) {
+            echo esc_url_raw($this->get_layout_thumbnail($slug));
+        }
         wp_die();
     }
 

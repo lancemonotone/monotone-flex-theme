@@ -18,37 +18,36 @@ class Assets {
         wp_dequeue_style('wp-block-library-theme');
     }
 
-    /**
-     * Enqueue scripts for pages using templates defined in
-     * class ACF, which use new Vite build system.
-     */
     public function enqueue_scripts(): void {
         $css = '/css/index.css';
         $js  = '/js/index.js';
 
-        $css_version = filemtime(THEME_BUILD_PATH . $css);
-        $js_version  = filemtime(THEME_BUILD_PATH . $js);
+        $css_version = $this->asset_version(THEME_BUILD_PATH . $css);
+        $js_version  = $this->asset_version(THEME_BUILD_PATH . $js);
 
-        wp_enqueue_style('monotone', THEME_BUILD_URI . $css, [], $css_version);
-        wp_enqueue_script('monotone', THEME_BUILD_URI . $js, ['jquery'], $js_version, true);
+        if ($css_version !== false) {
+            wp_enqueue_style('monotone', THEME_BUILD_URI . $css, [], $css_version);
+        }
+        if ($js_version !== false) {
+            wp_enqueue_script('monotone', THEME_BUILD_URI . $js, ['jquery'], $js_version, true);
+        }
     }
 
-    /**
-     * Enqueue admin styles for pages using templates defined in
-     * class ACF, which use new Vite build system.
-     */
     public function enqueue_admin_scripts(): void {
-        $admin_css = '/css/admin.css'; // Admin-specific CSS file
-        $admin_js  = '/js/admin.js';   // Admin-specific JS file
+        $admin_css = '/css/admin.css';
+        $admin_js  = '/js/admin.js';
 
-        // Use THEME_ADMIN_BUILD_PATH and THEME_ADMIN_BUILD_URI for admin assets
-        $admin_css_version = filemtime(THEME_ADMIN_BUILD_PATH . $admin_css);
-        $admin_js_version  = filemtime(THEME_ADMIN_BUILD_PATH . $admin_js);
+        $admin_css_version = $this->asset_version(THEME_ADMIN_BUILD_PATH . $admin_css);
+        $admin_js_version  = $this->asset_version(THEME_ADMIN_BUILD_PATH . $admin_js);
 
-        wp_enqueue_style('monotone-admin', THEME_ADMIN_BUILD_URI . $admin_css, [], $admin_css_version);
+        if ($admin_css_version !== false) {
+            wp_enqueue_style('monotone-admin', THEME_ADMIN_BUILD_URI . $admin_css, [], $admin_css_version);
+        }
+        if ($admin_js_version === false) {
+            return;
+        }
         wp_enqueue_script('monotone-admin', THEME_ADMIN_BUILD_URI . $admin_js, ['jquery'], $admin_js_version, true);
 
-        // Data for ACF flex layout helpers moved out of admin_head inline scripts.
         wp_localize_script(
             'monotone-admin',
             'monotoneFlexAdmin',
@@ -58,6 +57,15 @@ class Assets {
                 'action'  => 'get_layout_thumbnail',
             ]
         );
+    }
+
+    private function asset_version(string $path): int|false {
+        if (!is_file($path) || !is_readable($path) || !(@filesize($path) > 0)) {
+            return false;
+        }
+
+        // A build can remove the file before the stat call.
+        return @filemtime($path);
     }
 }
 

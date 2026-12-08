@@ -68,7 +68,9 @@ class Theme {
 
     // allow SVGs to be uploaded to media library
     public function add_svg_upload_support( $mimes ) {
-        $mimes[ 'svg' ] = 'image/svg+xml';
+        if ( current_user_can( 'unfiltered_html' ) ) {
+            $mimes[ 'svg' ] = 'image/svg+xml';
+        }
 
         return $mimes;
     }

@@ -132,8 +132,10 @@ class Articles {
         // Loop through the stored terms
         if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
             foreach ( $terms as $term ) {
-                // $term_links[] = '<a class="btn btn-small btn-outline-secondary" href="' . get_term_link( $term ) . '">' . $term->name . '</a>';
-                $term_links[] = '<a class="" href="' . get_term_link( $term ) . '">' . $term->name . '</a>';
+                $link = get_term_link( $term );
+                if ( ! is_wp_error( $link ) ) {
+                    $term_links[] = '<a class="" href="' . esc_url( $link ) . '">' . esc_html( $term->name ) . '</a>';
+                }
             }
         }
 
@@ -206,7 +208,7 @@ class Articles {
     public static function get_read_more( int|null $post_id = null ): string {
         $permalink = get_permalink( $post_id );
 
-        return '<a href="' . esc_url( $permalink ) . '" class="btn btn-small btn-light" aria-label="Read more about ' . get_the_title( $post_id ) . '">Read More</a>';
+        return '<a href="' . esc_url( $permalink ) . '" class="btn btn-small btn-light" aria-label="Read more about ' . esc_attr( get_the_title( $post_id ) ) . '">Read More</a>';
     }
 
     /**
@@ -245,7 +247,8 @@ class Articles {
 
             // Include author link if required
             // Combine into the desired format
-            return $link_author_name ? '<a href="' . get_author_posts_url( $author_id ) . '">' . $author . '</a>' : $author;
+            $author = esc_html( $author );
+            return $link_author_name ? '<a href="' . esc_url( get_author_posts_url( $author_id ) ) . '">' . $author . '</a>' : $author;
         }
 
         return '';  // Return an empty string if hide_author_card is true
@@ -341,14 +344,14 @@ class Articles {
             $next_title = get_the_title( $next_post->ID );
             $next_link  = get_permalink( $next_post->ID );
 
-            $links []= '<a class="nav-left" href="' . $next_link . '">' . $svg_left .' ' . $next_title . '</a>';
+            $links []= '<a class="nav-left" href="' . esc_url( $next_link ) . '">' . $svg_left .' ' . esc_html( $next_title ) . '</a>';
         }
 
         if ( $prev_post ) {
             $prev_title = get_the_title( $prev_post->ID );
             $prev_link  = get_permalink( $prev_post->ID );
 
-            $links []= '<a class="nav-right" href="' . $prev_link . '">' . $prev_title . ' ' . $svg_right . '</a>';
+            $links []= '<a class="nav-right" href="' . esc_url( $prev_link ) . '">' . esc_html( $prev_title ) . ' ' . $svg_right . '</a>';
         }
 
         $output .= implode( '<span class="px-2"> | </span>', $links );

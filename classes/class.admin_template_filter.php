@@ -22,7 +22,8 @@ class Admin_Template_Filter {
 	}
 
 	public function current_post_type() {
-		return isset( $_GET['post_type'] ) ? $_GET['post_type'] : 'post';
+		$post_type = $_GET['post_type'] ?? 'post';
+		return is_string( $post_type ) ? sanitize_key( wp_unslash( $post_type ) ) : 'post';
 	}
 
 	public function filter_dropdown() {
@@ -31,7 +32,7 @@ class Admin_Template_Filter {
 		}
 
 		$post_type     = $this->current_post_type();
-		$template      = isset( $_GET['page_template_filter'] ) ? $_GET['page_template_filter'] : "all";
+		$template      = $this->selected_template();
 		$default_title = apply_filters( 'default_page_template_title', __( 'Default Template' ), 'meta-box' );
 		?>
         <select name="page_template_filter"
@@ -54,17 +55,13 @@ class Admin_Template_Filter {
 		<?php
 	}
 
-	public function filter_post_list( $vars ) {
-		if ( ! isset( $_GET['page_template_filter'] ) ) {
-			return $vars;
-		}
-		$template = trim( $_GET['page_template_filter'] );
+	private function selected_template(): string {
+		$template = $_GET['page_template_filter'] ?? 'all';
+		return is_string( $template ) ? sanitize_text_field( wp_unslash( $template ) ) : 'all';
+	}
 
-		$data        = get_option( "filter_page_by_template_data", array() );
-		$filter_used = isset( $data['filter_used'] ) ? intval( $data['filter_used'] ) : 0;
-		$filter_used ++;
-		$data['filter_used'] = $filter_used;
-		update_option( "filter_page_by_template_data", $data );
+	public function filter_post_list( $vars ) {
+		$template = $this->selected_template();
 
 		if ( $template == "" || $template == 'all' ) {
 			return $vars;
@@ -123,17 +120,17 @@ class Admin_Template_Filter {
 					$template_name = apply_filters( 'default_page_template_title', __( 'Default Template' ), 'meta-box' );
 					echo '<span title="' .
                          /* translators: Template file text. */
-                         esc_attr__( 'Template file', 'filter-page-by-template' ) . ': page.php">' . $template_name . '</span>';
+                         esc_attr__( 'Template file', 'filter-page-by-template' ) . ': page.php">' . esc_html( $template_name ) . '</span>';
 				} else {
 					$templates = wp_get_theme()->get_page_templates( NULL, $post_type );
 
 					if ( isset( $templates[ $template ] ) ) {
-						echo '<span title="Template file: ' . $template . '">' . $templates[ $template ] . '</span>';
+						echo '<span title="Template file: ' . esc_attr( $template ) . '">' . esc_html( $templates[ $template ] ) . '</span>';
 					} else {
 
 						echo '<span style="color:red" title="' .
                              /* translators: This template file does not exist text. */
-                             esc_attr__( 'This template file does not exist', 'filter-page-by-template' ) . '">' . $template . '</span>';
+                             esc_attr__( 'This template file does not exist', 'filter-page-by-template' ) . '">' . esc_html( $template ) . '</span>';
 					}
 				}
 
